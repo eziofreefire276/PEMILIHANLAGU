@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JKT48 Request Hour 2026 - Official Voting Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jkt-blue: #00a1e9;
+            --jkt-dark-blue: #1e40af;
+            --jkt-light-blue: #e6f7ff;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .blue-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #00a1e9 100%);
+        }
+
+        .pixel-text {
+            font-family: 'Press Start 2P', cursive;
+            text-transform: uppercase;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 161, 233, 0.2);
+        }
+
+        .song-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(0, 161, 233, 0.3);
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+        }
+
+        .member-card {
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .member-card.selected {
+            border-color: var(--jkt-blue);
+            background: var(--jkt-light-blue);
+            transform: scale(1.05);
+        }
+
+        /* View Switching Logic */
+        .page-view {
+            display: none;
+            min-height: 100vh;
+        }
+        .page-view.active {
+            display: block;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--jkt-blue); border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- VIEW 1: LANDING PAGE -->
+    <div id="view-landing" class="page-view active">
+        <!-- Navigation -->
+        <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-blue-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm md:text-base">
+                <div class="flex justify-between h-16 items-center">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 md:w-10 md:h-10 blue-gradient rounded-lg flex items-center justify-center text-white font-bold text-lg md:text-xl">48</div>
+                        <span class="font-extrabold text-blue-800 tracking-tight hidden sm:inline">REQUEST HOUR</span>
+                    </div>
+                    <div class="hidden md:flex space-x-8 font-semibold text-blue-900/70">
+                        <a href="#hero" class="hover:text-blue-600">Beranda</a>
+                        <a href="#leaderboard" class="hover:text-blue-600">Peringkat</a>
+                        <a href="#voting" class="hover:text-blue-600">Katalog</a>
+                    </div>
+                    <button onclick="startVoteFlow()" class="bg-blue-600 text-white px-4 py-2 md:px-6 md:py-2 rounded-full text-sm font-bold shadow-lg shadow-blue-200 hover:bg-blue-700 transition">
+                        Vote Sekarang
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="hero" class="relative pt-32 pb-20 overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-10">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full fill-blue-500">
+                    <circle cx="10" cy="10" r="30" />
+                    <circle cx="90" cy="80" r="40" />
+                </svg>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <span class="inline-block py-1 px-4 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold mb-4 tracking-widest uppercase">Event Tahunan JKT48</span>
+                <h1 class="text-4xl md:text-7xl font-extrabold text-blue-900 mb-6">Pilih Lagu <span class="text-blue-600">Impianmu</span></h1>
+                <p class="text-base md:text-lg text-slate-600 max-w-2xl mx-auto mb-10">Saksikan lagu favoritmu dibawakan di panggung megah Request Hour 2026.</p>
+                
+                <div class="flex flex-col md:flex-row justify-center gap-4 items-center">
+                    <button onclick="startVoteFlow()" class="px-8 py-4 bg-blue-600 text-white rounded-2xl font-bold text-lg shadow-xl shadow-blue-200 hover:scale-105 transition active:scale-95">
+                        Mulai Voting
+                    </button>
+                    <div class="flex items-center gap-4 bg-white p-2 px-6 rounded-2xl border border-blue-100 shadow-sm">
+                        <div class="text-left">
+                            <p class="text-[10px] uppercase font-bold text-slate-400">Voting Berakhir</p>
+                            <p id="countdown" class="text-xl font-mono font-bold text-blue-800">24 : 12 : 45 : 08</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard -->
+        <section id="leaderboard" class="bg-white py-12 border-y border-blue-50">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-2xl font-bold text-blue-900 mb-8">Peringkat Sementara</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200">
+                        <p class="text-blue-600 font-bold mb-2">#2 Unit Song</p>
+                        <h3 class="text-xl font-bold text-blue-900">Temodemo no Namida</h3>
+                    </div>
+                    <div class="bg-blue-600 p-8 rounded-3xl text-white shadow-xl transform md:scale-105">
+                        <p class="text-blue-200 font-bold mb-2">#1 Single</p>
+                        <h3 class="text-2xl font-bold">Rapsodi</h3>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200">
+                        <p class="text-blue-600 font-bold mb-2">#3 Setlist</p>
+                        <h3 class="text-xl font-bold text-blue-900">Only Today</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-blue-900 text-white py-12 mt-20">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <div class="pixel-text text-xl mb-4">JKT48</div>
+                <p class="text-blue-300 text-sm italic">"Believe in yourself, and your dream will come true."</p>
+                <div class="mt-8 pt-8 border-t border-blue-800 text-xs text-blue-400">
+                    &copy; 2026 JKT48 Operation Team. All Rights Reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- VIEW 2: VOTING APP (MODAL-LIKE FULLSCREEN) -->
+    <div id="view-app" class="page-view bg-blue-50 min-h-screen py-8 px-4">
+        <div class="max-w-2xl mx-auto relative">
+            
+            <!-- Floating Background Elements (Pixel Style) -->
+            <div class="fixed top-10 left-10 w-20 h-20 bg-blue-200 rounded-full opacity-20 float-animation"></div>
+            <div class="fixed bottom-20 right-10 w-32 h-32 bg-blue-300 rounded-full opacity-20 float-animation" style="animation-delay: -2s;"></div>
+
+            <!-- Header App -->
+            <header class="text-center mb-8">
+                <button onclick="backToLanding()" class="absolute left-0 top-0 text-blue-600 hover:text-blue-800 font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> <span class="hidden sm:inline">Kembali</span>
+                </button>
+                <h2 class="pixel-text text-2xl text-blue-500 mb-2 glow-text">VOTE CENTER</h2>
+                <div class="h-1 w-20 bg-blue-400 mx-auto rounded-full"></div>
+            </header>
+
+            <!-- App Pages Container -->
+            <div id="app-pages">
+                
+                <!-- Login Page -->
+                <div id="page-login" class="glass-card p-6 md:p-10 animate-in fade-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Login Fans JKT48</h3>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Username/Email" class="w-full p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/50">
+                        <input type="password" placeholder="Password" class="w-full p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/50">
+                        <button onclick="appNavigateTo('page-redeem')" class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold text-lg hover:bg-blue-700 transition">Masuk</button>
+                        <p class="text-center text-sm text-gray-500">Belum punya akun? <span class="text-blue-500 cursor-pointer font-bold">Daftar</span></p>
+                    </div>
+                </div>
+
+                <!-- Redeem Page -->
+                <div id="page-redeem" class="hidden glass-card p-6 md:p-10 animate-in slide-in-from-right">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Tukarkan Kode</h3>
+                    <p class="text-gray-500 text-sm mb-6">Masukkan kode voting dari Digital Photobook/CD Anda.</p>
+                    <div class="space-y-4">
+                        <input type="text" id="vote-code" placeholder="JKT48-XXXX-XXXX" class="w-full p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 uppercase font-mono text-center tracking-widest bg-white">
+                        <button onclick="handleRedeem()" class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition">Verifikasi Kode</button>
+                        <div class="mt-8 p-4 bg-blue-50 rounded-xl border border-blue-100">
+                            <h4 class="font-bold text-blue-800 text-sm mb-2">Catatan:</h4>
+                            <p class="text-xs text-blue-600 leading-relaxed">Satu kode hanya berlaku untuk satu kali pemilihan (Lagu + Member).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voting Selection Page -->
+                <div id="page-voting" class="hidden space-y-6">
+                    <div class="glass-card p-6">
+                        <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs">1</span>
+                            Pilih Lagu Favorit
+                        </h3>
+                        <input type="text" id="song-choice" placeholder="Ketik judul lagu JKT48..." class="w-full p-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white">
+                    </div>
+
+                    <div class="glass-card p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-gray-800 flex items-center gap-2">
+                                <span class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs">2</span>
+                                Pilih Member (Maks. 1)
+                            </h3>
+                            <button onclick="skipMember()" class="text-xs text-gray-400 underline">Lewati</button>
+                        </div>
+                        <div id="member-list" class="member-grid max-h-[300px] overflow-y-auto p-2 bg-slate-50 rounded-xl">
+                            <!-- Members injected by JS -->
+                        </div>
+                        <div class="mt-8">
+                            <button onclick="submitVote()" class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold shadow-lg shadow-blue-200 hover:bg-blue-700 transition">Kirim Vote Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thank You Page -->
+                <div id="page-thanks" class="hidden glass-card p-12 text-center">
+                    <div class="text-6xl mb-6">🌟</div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4">Sukses!</h3>
+                    <p class="text-gray-600 mb-8 italic">"Terima kasih telah mendukung kami. Sampai jumpa di panggung Request Hour!"</p>
+                    <button onclick="appNavigateTo('page-redeem')" class="px-8 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition">Vote Lagi</button>
+                    <button onclick="backToLanding()" class="block w-full mt-4 text-blue-500 font-bold text-sm">Kembali ke Beranda</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data & State
+        const members = [
+            "Zee", "Freya", "Gracia", "Christy", "Feni", "Muthe", "Greesel", "Kathrina", 
+            "Indah", "Adel", "Ashel", "Flora", "Olla", "Lulu", "Eli", "Fiony", 
+            "Marsha", "Gita", "Callie", "Raisha", "Amanda", "Lia", "Cynthia", "Daisy",
+            "Danella", "Elin", "Gracie", "Gendis", "Irene", "Jeane", "Michie", "Lily",
+            "Nala", "Nayla", "Trisha", "Moreen", "Puti", "Regie", "Aralie", "Dena"
+        ];
+        let selectedMember = null;
+
+        // Navigation Logic (View Level)
+        function startVoteFlow() {
+            document.getElementById('view-landing').classList.remove('active');
+            document.getElementById('view-app').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function backToLanding() {
+            document.getElementById('view-app').classList.remove('active');
+            document.getElementById('view-landing').classList.add('active');
+            // Reset app state
+            appNavigateTo('page-login');
+        }
+
+        // Internal App Navigation
+        function appNavigateTo(pageId) {
+            const pages = document.querySelectorAll('#app-pages > div');
+            pages.forEach(p => p.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            
+            if(pageId === 'page-voting') renderMembers();
+        }
+
+        // Logic Functions
+        function renderMembers() {
+            const container = document.getElementById('member-list');
+            container.innerHTML = '';
+            members.forEach(m => {
+                const div = document.createElement('div');
+                div.className = 'member-card p-2 bg-white rounded-xl text-center shadow-sm hover:shadow-md transition-all border border-gray-100';
+                div.innerHTML = `
+                    <div class="w-10 h-10 bg-blue-100 rounded-full mx-auto mb-2 flex items-center justify-center text-blue-500 font-bold text-xs">
+                        ${m[0]}
+                    </div>
+                    <div class="text-[9px] font-bold truncate text-slate-700">${m}</div>
+                `;
+                div.onclick = () => {
+                    document.querySelectorAll('.member-card').forEach(c => c.classList.remove('selected'));
+                    div.classList.add('selected');
+                    selectedMember = m;
+                };
+                container.appendChild(div);
+            });
+        }
+
+        function handleRedeem() {
+            const code = document.getElementById('vote-code').value;
+            if(code.length < 5) {
+                alert("Kode voucher tidak valid!");
+                return;
+            }
+            appNavigateTo('page-voting');
+        }
+
+        function skipMember() {
+            selectedMember = "None";
+            submitVote();
+        }
+
+        function submitVote() {
+            const song = document.getElementById('song-choice').value;
+            if(!song) {
+                alert("Pilih lagu terlebih dahulu!");
+                return;
+            }
+            appNavigateTo('page-thanks');
+            // Clear inputs
+            document.getElementById('song-choice').value = '';
+            document.getElementById('vote-code').value = '';
+            selectedMember = null;
+        }
+
+        // Countdown Timer Logic
+        function updateCountdown() {
+            const now = new Date();
+            const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7);
+            const diff = target - now;
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('countdown').innerText = 
+                `${d.toString().padStart(2, '0')} : ${h.toString().padStart(2, '0')} : ${m.toString().padStart(2, '0')} : ${s.toString().padStart(2, '0')}`;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
+
